@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 1200 900" width="1200" height="900" role="img"
+     aria-labelledby="title desc">
+  <title id="title">Пеликан на велосипеде</title>
+  <desc id="desc">Векторная иллюстрация: пеликан сидит в седле велосипеда, крылья держат руль, лапы на педалях.</desc>
+
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0"    stop-color="#CFE9F2"/>
+      <stop offset="0.55" stop-color="#E8F3F0"/>
+      <stop offset="1"    stop-color="#FBEFD9"/>
+    </linearGradient>
+
+    <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8FC0A0"/>
+      <stop offset="1" stop-color="#5E9C7C"/>
+    </linearGradient>
+
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D8D2C4"/>
+      <stop offset="1" stop-color="#BDB6A6"/>
+    </linearGradient>
+
+    <linearGradient id="frame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0"   stop-color="#F58A5B"/>
+      <stop offset="0.5" stop-color="#E4572E"/>
+      <stop offset="1"   stop-color="#B93F1C"/>
+    </linearGradient>
+
+    <linearGradient id="body" x1="0.15" y1="0" x2="0.8" y2="1">
+      <stop offset="0"    stop-color="#FFFFFF"/>
+      <stop offset="0.62" stop-color="#F7F2E8"/>
+      <stop offset="1"    stop-color="#E2D9C9"/>
+    </linearGradient>
+
+    <linearGradient id="wing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0"   stop-color="#F3ECE0"/>
+      <stop offset="1"   stop-color="#D5C9B6"/>
+    </linearGradient>
+
+    <linearGradient id="beak" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0"   stop-color="#FFC46B"/>
+      <stop offset="0.5" stop-color="#F5A02C"/>
+      <stop offset="1"   stop-color="#DE7C1D"/>
+    </linearGradient>
+
+    <linearGradient id="pouch" x1="0.2" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#F7B057"/>
+      <stop offset="1" stop-color="#DC7A18"/>
+    </linearGradient>
+
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0"    stop-color="#FFF6DE" stop-opacity="0.95"/>
+      <stop offset="0.72" stop-color="#FFE9B4" stop-opacity="0.75"/>
+      <stop offset="1"    stop-color="#FFE1A2" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="drop" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3D5A54" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#3D5A54" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- колесо целиком, центр в (0,0) -->
+    <g id="wheel">
+      <circle r="131" fill="none" stroke="#22303A" stroke-width="4" stroke-dasharray="11 15" opacity="0.55"/>
+      <circle r="122" fill="none" stroke="#2F3B43" stroke-width="19"/>
+      <circle r="104" fill="none" stroke="#CBD6DC" stroke-width="7"/>
+      <g stroke="#A2B3BC" stroke-width="3" opacity="0.95">
+        <line x1="0" y1="-101" x2="0" y2="101"/>
+        <line x1="0" y1="-101" x2="0" y2="101" transform="rotate(22.5)"/>
+        <line x1="0" y1="-101" x2="0" y2="101" transform="rotate(45)"/>
+        <line x1="0" y1="-101" x2="0" y2="101" transform="rotate(67.5)"/>
+        <line x1="0" y1="-101" x2="0" y2="101" transform="rotate(90)"/>
+        <line x1="0" y1="-101" x2="0" y2="101" transform="rotate(112.5)"/>
+        <line x1="0" y1="-101" x2="0" y2="101" transform="rotate(135)"/>
+        <line x1="0" y1="-101" x2="0" y2="101" transform="rotate(157.5)"/>
+      </g>
+      <circle r="16" fill="#4A5C66"/>
+      <circle r="6"  fill="#E4EBEF"/>
+    </g>
+
+    <!-- перепончатая лапа, носок вправо -->
+    <g id="foot">
+      <path d="M -12 -12 C 2 -16 24 -10 34 -2 C 38 2 34 8 26 8 L -12 8 Z" fill="#E4841F"/>
+      <path d="M 6 -9 L 9 6 M 19 -6 L 20 6" stroke="#B8641216" stroke-width="0" fill="none"/>
+      <path d="M 2 -10 L 6 7 M 16 -8 L 19 7" stroke="#C4700F" stroke-width="2.5" opacity="0.55" fill="none"/>
+    </g>
+  </defs>
+
+  <!-- ============ ФОН ============ -->
+  <rect width="1200" height="900" fill="url(#sky)"/>
+  <circle cx="600" cy="330" r="300" fill="url(#halo)"/>
+
+  <g fill="#FFFFFF" opacity="0.85">
+    <path d="M118 190 C118 166 138 150 161 153 C170 133 198 127 214 141 C226 129 250 131 258 147 C281 145 296 165 288 186 Z"/>
+    <path d="M905 132 C905 112 922 99 941 102 C949 86 972 81 986 93 C996 83 1016 85 1023 99 C1043 98 1055 114 1048 131 Z"/>
+  </g>
+
+  <path d="M0 700 C140 640 250 636 380 672 C520 710 660 700 780 664 C920 622 1070 630 1200 688 L1200 900 L0 900 Z"
+        fill="#AFD2C4" opacity="0.85"/>
+  <path d="M0 742 C170 700 300 706 452 736 C620 768 800 754 960 722 C1060 702 1140 706 1200 722 L1200 900 L0 900 Z"
+        fill="#88BFA1"/>
+  <path d="M0 794 L1200 794 L1200 848 L0 848 Z" fill="url(#road)"/>
+  <path d="M0 848 L1200 848 L1200 900 L0 900 Z" fill="url(#grass)"/>
+  <g stroke="#FFFFFF" stroke-width="6" stroke-dasharray="46 40" opacity="0.5">
+    <line x1="0" y1="821" x2="1200" y2="821"/>
+  </g>
+
+  <ellipse cx="620" cy="800" rx="330" ry="30" fill="url(#drop)"/>
+
+  <!-- линии движения -->
+  <g stroke="#8FB3C4" stroke-width="7" stroke-linecap="round" opacity="0.75" fill="none">
+    <path d="M150 520 H250"/>
+    <path d="M96 574 H216"/>
+    <path d="M158 630 H244"/>
+  </g>
+  <g fill="#FFFFFF" opacity="0.7">
+    <circle cx="278" cy="762" r="13"/>
+    <circle cx="300" cy="742" r="8"/>
+    <circle cx="256" cy="780" r="6"/>
+  </g>
+
+  <!-- ============ ВЕЛОСИПЕД ============ -->
+  <use xlink:href="#wheel" href="#wheel" x="368" y="672"/>
+  <use xlink:href="#wheel" href="#wheel" x="858" y="672"/>
+
+  <!-- цепь и звёзды -->
+  <circle cx="368" cy="672" r="22" fill="none" stroke="#93A5AE" stroke-width="7"/>
+  <path d="M613 636 L368 652 M613 708 L368 692" stroke="#5D6E78" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <g>
+    <circle cx="613" cy="672" r="40" fill="#B9C7CF"/>
+    <circle cx="613" cy="672" r="40" fill="none" stroke="#8CA0AA" stroke-width="6" stroke-dasharray="6 7"/>
+    <circle cx="613" cy="672" r="24" fill="#E7EDF1"/>
+    <circle cx="613" cy="672" r="9"  fill="#4A5C66"/>
+  </g>
+
+  <!-- рама -->
+  <g fill="none" stroke="url(#frame)" stroke-width="16" stroke-linecap="round">
+    <path d="M613 672 L368 672"/>
+    <path d="M505 462 L368 672"/>
+    <path d="M613 672 L505 462"/>
+    <path d="M505 462 L792 448"/>
+    <path d="M613 672 L820 520"/>
+    <path d="M786 440 L824 528"/>
+    <path d="M820 520 C838 578 850 622 858 672"/>
+  </g>
+  <!-- блик на раме -->
+  <g fill="none" stroke="#FFC3A2" stroke-width="4" stroke-linecap="round" opacity="0.7">
+    <path d="M513 470 L790 457"/>
+    <path d="M606 660 L512 480"/>
+  </g>
+
+  <!-- подседельный штырь и седло -->
+  <path d="M508 464 L512 444" stroke="#93A5AE" stroke-width="11" stroke-linecap="round"/>
+  <path d="M450 442 C472 424 546 422 586 436 C600 442 594 456 574 458 C518 464 466 458 450 452 Z" fill="#3B4A53"/>
+  <path d="M462 440 C490 430 540 429 570 438" stroke="#5F7280" stroke-width="4" fill="none" stroke-linecap="round"/>
+
+  <!-- вынос, руль, звонок -->
+  <path d="M788 442 C792 428 794 420 798 412" fill="none" stroke="#B9C7CF" stroke-width="12" stroke-linecap="round"/>
+  <path d="M798 412 C826 402 856 408 872 428" fill="none" stroke="#3B4A53" stroke-width="13" stroke-linecap="round"/>
+  <path d="M798 412 C780 406 762 410 750 422" fill="none" stroke="#3B4A53" stroke-width="13" stroke-linecap="round"/>
+  <path d="M852 415 L876 434" stroke="#E4572E" stroke-width="20" stroke-linecap="round"/>
+  <path d="M756 418 L742 430" stroke="#E4572E" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="812" cy="392" r="13" fill="#F5C453"/>
+  <path d="M800 392 A12 12 0 0 1 824 392 Z" fill="#FFDD8C"/>
+  <circle cx="812" cy="392" r="3" fill="#C79122"/>
+
+  <!-- далёкий шатун + педаль -->
+  <path d="M613 672 L558 624" stroke="#2F3B43" stroke-width="13" stroke-linecap="round"/>
+  <rect x="524" y="612" width="52" height="15" rx="5" fill="#3B4A53" transform="rotate(-14 550 620)"/>
+
+  <!-- ============ ПЕЛИКАН ============ -->
+  <!-- дальняя лапа -->
+  <path d="M560 452 C548 512 540 560 552 606" fill="none" stroke="#D97A15" stroke-width="17" stroke-linecap="round"/>
+  <g transform="translate(552,614) rotate(-8)">
+    <use xlink:href="#foot" href="#foot"/>
+  </g>
+
+  <!-- хвост и туловище -->
+  <path d="M300 260 C362 260 424 248 472 252 C544 258 604 274 646 300
+           C706 336 720 386 694 428 C664 476 596 496 528 490
+           C452 484 392 448 362 396 C334 348 318 300 300 260 Z"
+        fill="url(#body)" stroke="#CFC4B0" stroke-width="3"/>
+  <path d="M300 260 C338 288 372 330 392 372" fill="none" stroke="#CFC4B0" stroke-width="3" opacity="0.8"/>
+  <g fill="none" stroke="#D6CCBA" stroke-width="4" stroke-linecap="round" opacity="0.9">
+    <path d="M398 300 C438 292 486 296 520 312"/>
+    <path d="M388 342 C430 338 476 344 506 358"/>
+    <path d="M410 392 C448 396 484 408 508 424"/>
+  </g>
+
+  <!-- ближняя лапа -->
+  <path d="M606 462 C640 528 662 612 668 690" fill="none" stroke="#EE9426" stroke-width="19" stroke-linecap="round"/>
+  <path d="M606 462 C640 528 662 612 668 690" fill="none" stroke="#FFC98A" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+  <path d="M613 672 L676 726" stroke="#2F3B43" stroke-width="14" stroke-linecap="round"/>
+  <rect x="654" y="720" width="56" height="17" rx="6" fill="#3B4A53" transform="rotate(12 682 728)"/>
+  <g transform="translate(678,714) rotate(10)">
+    <use xlink:href="#foot" href="#foot"/>
+  </g>
+
+  <!-- шея -->
+  <path d="M588 316 C596 250 648 198 724 172 C762 159 800 166 814 192
+           C830 220 816 252 782 268 C726 294 670 334 646 378
+           C620 366 598 344 588 316 Z"
+        fill="url(#body)" stroke="#CFC4B0" stroke-width="3"/>
+
+  <!-- голова -->
+  <g>
+    <path d="M756 160 C742 140 726 130 706 128" fill="none" stroke="#CFC4B0" stroke-width="7" stroke-linecap="round"/>
+    <path d="M772 150 C762 128 750 114 730 108" fill="none" stroke="#E7DECF" stroke-width="7" stroke-linecap="round"/>
+    <ellipse cx="790" cy="204" rx="56" ry="52" fill="url(#body)" stroke="#CFC4B0" stroke-width="3"/>
+    <!-- мешок -->
+    <path d="M822 226 C836 300 892 348 962 342 C1026 336 1064 292 1076 246
+             C1002 268 902 258 822 226 Z" fill="url(#pouch)"/>
+    <path d="M852 258 C888 296 936 316 986 314" fill="none" stroke="#C96C0F" stroke-width="4" opacity="0.45"/>
+    <path d="M866 286 C900 316 942 330 980 328" fill="none" stroke="#C96C0F" stroke-width="4" opacity="0.3"/>
+    <!-- подклювье -->
+    <path d="M818 196 C902 194 1010 214 1082 240 C1084 248 1080 254 1072 252
+             C992 238 892 226 818 220 Z" fill="url(#beak)"/>
+    <path d="M822 224 C892 236 986 248 1058 254" fill="none" stroke="#B85F0C" stroke-width="4" opacity="0.5"/>
+    <path d="M828 204 C900 204 988 218 1052 238" fill="none" stroke="#FFE0AC" stroke-width="5" opacity="0.6" stroke-linecap="round"/>
+    <!-- ноздря и глаз -->
+    <ellipse cx="838" cy="212" rx="10" ry="4" fill="#C4700F" opacity="0.6" transform="rotate(9 838 212)"/>
+    <path d="M748 176 C760 160 786 154 806 160" fill="none" stroke="#CFC4B0" stroke-width="3" opacity="0.9"/>
+    <circle cx="796" cy="192" r="17" fill="#FFFFFF" stroke="#C9BEA9" stroke-width="2"/>
+    <circle cx="801" cy="194" r="9" fill="#2F3B43"/>
+    <circle cx="797" cy="189" r="3.4" fill="#FFFFFF"/>
+    <path d="M774 214 C786 220 800 221 812 216" fill="none" stroke="#D6CCBA" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- крыло к рулю -->
+  <path d="M612 296 C664 302 722 336 776 388 C806 416 828 424 848 424
+           C852 440 842 452 822 454 C782 458 738 438 706 412
+           C668 380 634 344 612 296 Z"
+        fill="url(#wing)" stroke="#C6BAA6" stroke-width="3"/>
+  <g fill="none" stroke="#C0B39D" stroke-width="3.5" stroke-linecap="round" opacity="0.85">
+    <path d="M652 344 C694 372 742 402 792 418"/>
+    <path d="M646 372 C686 396 726 420 764 434"/>
+    <path d="M662 306 C712 330 760 366 806 400"/>
+  </g>
+  <!-- кисть крыла на грипсе -->
+  <path d="M826 414 C844 410 860 418 864 430 C866 442 856 450 842 448 C828 446 820 434 822 424 Z"
+        fill="#EFE7D9" stroke="#C6BAA6" stroke-width="3"/>
+
+  <!-- травинки на переднем плане -->
+  <g stroke="#4F8C6C" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.85">
+    <path d="M84 872 C88 852 80 840 68 832"/>
+    <path d="M104 874 C104 856 112 846 124 840"/>
+    <path d="M1104 866 C1100 848 1108 836 1122 830"/>
+    <path d="M1082 872 C1084 856 1076 844 1064 838"/>
+  </g>
+</svg>
