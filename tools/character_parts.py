@@ -247,7 +247,7 @@ def build_belt():
                    lambda x, y, z: S.roundbox(x, y, z, (0, 0.1160, 1.050), (0.0165, 0.010, 0.0128), 0.0028)),
         lambda x, y, z: S.roundbox(x, y, z, (-0.002, 0.1115, 1.050), (0.0038, 0.0055, 0.0165), 0.0028),
         k=0.0015)
-    keep = [box_on_line((0.082 * s, 0.0905, 1.028), (0.082 * s, 0.0905, 1.072), (0.0052, 0.0050), 0.05, 0.0035)
+    keep = [box_on_line((0.082 * s, 0.0720, 1.028), (0.082 * s, 0.0720, 1.072), (0.0052, 0.0050), 0.05, 0.0035)
             for s in (1, -0.4)]
     add("belt", S.su(band, buckle, *keep, k=0.002), (-0.155, -0.135, 1.018), (0.155, 0.135, 1.084),
         0.0016, "leather", "hips", "triplanar")
@@ -469,9 +469,10 @@ def build_katana():
     hang = []
     for t in (0.24, 0.66):
         p = guard + d2 * (L2 * t) + np.array((0, -0.022 * np.sin(np.pi * t), 0))
-        hang.append(lambda X, Y, Z, a=p + np.array((-0.012, 0.016, 0.026)), b=np.array((p[0] * 0.45, 0.052, p[2] + 0.104)):
+        hang.append(lambda X, Y, Z, a=p * 0.80 + np.array((0.0, 0.075, 0.030)),
+                    b=np.array((p[0] * 0.45, 0.052, p[2] + 0.104)):
                     S.capsule(X, Y, Z, a, b, 0.0054))
-    hang.append(lambda X, Y, Z: S.capsule(X, Y, Z, guard + d2 * 0.075 + np.array((-0.020, 0.012, 0.020)),
+    hang.append(lambda X, Y, Z: S.capsule(X, Y, Z, guard + d2 * 0.075 + np.array((-0.020, 0.048, 0.020)),
                                           (0.034, 0.055, 1.418), 0.0050))
     add("sword_sling", S.su(*hang, k=0.002), (-0.245, -0.225, 0.780), (0.210, 0.120, 1.420),
         0.0014, "leather", "spine", "triplanar")
