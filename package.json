@@ -1,0 +1,13 @@
+{
+  "name": "ygames",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ygames — game assets and tooling",
+  "scripts": {
+    "render": "node scripts/render-svg.js",
+    "render:pelican": "node scripts/render-svg.js assets/pelican-bicycle.svg assets/pelican-bicycle.png 1400"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2"
+  }
+}
