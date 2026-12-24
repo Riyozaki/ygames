@@ -1,0 +1,259 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0c0b09;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  color: #d8d2c0;
+  user-select: none;
+}
+
+#app,
+#app canvas {
+  position: fixed;
+  inset: 0;
+  display: block;
+}
+
+/* ── click-to-lock overlay ─────────────────────────── */
+#lock-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 9, 7, 0.55);
+  backdrop-filter: blur(2px);
+  cursor: pointer;
+  transition: opacity 0.35s ease;
+}
+
+#lock-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.overlay-card {
+  text-align: center;
+  padding: 2.2rem 3.4rem;
+  border: 1px solid rgba(216, 210, 192, 0.18);
+  background: rgba(16, 14, 11, 0.72);
+}
+
+.overlay-mark {
+  font-size: 3rem;
+  font-weight: 200;
+  letter-spacing: 0.4em;
+  margin-left: 0.4em;
+  color: #e8e0c8;
+}
+
+.overlay-title {
+  margin-top: 0.9rem;
+  font-size: 1.05rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: #cfc6ab;
+}
+
+.overlay-hint {
+  margin-top: 1.1rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  color: rgba(216, 210, 192, 0.55);
+}
+
+/* ── crosshair ─────────────────────────────────────── */
+#crosshair {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  border-radius: 50%;
+  background: rgba(232, 226, 210, 0.75);
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.6);
+  z-index: 5;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+body.locked #crosshair {
+  opacity: 1;
+}
+
+/* ── debug console ─────────────────────────────────── */
+#debug-console {
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  z-index: 20;
+  width: min(560px, calc(100vw - 24px));
+  max-height: 44vh;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  background: rgba(8, 8, 6, 0.86);
+  border: 1px solid rgba(216, 210, 192, 0.22);
+  font-family: 'Cascadia Mono', 'Courier New', monospace;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+#debug-console.hidden {
+  display: none;
+}
+
+.debug-stats {
+  color: #9fd49f;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.debug-log {
+  overflow-y: auto;
+  color: #cfc6ab;
+  min-height: 1.4em;
+}
+
+.debug-log div::before {
+  content: '› ';
+  color: rgba(216, 210, 192, 0.4);
+}
+
+.debug-input {
+  background: transparent;
+  border: none;
+  border-top: 1px solid rgba(216, 210, 192, 0.18);
+  padding-top: 6px;
+  color: #e8e0c8;
+  font: inherit;
+  outline: none;
+}
+
+/* ── HUD (Block 2) ──────────────────────────────────── */
+#hud-hint {
+  position: fixed;
+  top: 14px;
+  left: 16px;
+  z-index: 6;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: rgba(216, 210, 192, 0.55);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+}
+
+#hud-zone {
+  position: fixed;
+  top: 14px;
+  right: 18px;
+  z-index: 6;
+  font-size: 13px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: rgba(232, 224, 200, 0.78);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+  pointer-events: none;
+}
+
+#hud-controls {
+  position: fixed;
+  right: 16px;
+  bottom: 14px;
+  z-index: 6;
+  display: flex;
+  gap: 8px;
+  pointer-events: none;
+}
+
+#hud-controls span {
+  padding: 4px 9px;
+  border: 1px solid rgba(216, 210, 192, 0.2);
+  background: rgba(12, 11, 9, 0.55);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: rgba(216, 210, 192, 0.6);
+}
+
+/* ── toast ──────────────────────────────────────────── */
+#toast {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  z-index: 8;
+  padding: 8px 18px;
+  border: 1px solid rgba(216, 210, 192, 0.25);
+  background: rgba(12, 11, 9, 0.82);
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #e8e0c8;
+  opacity: 0;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  pointer-events: none;
+}
+
+#toast.on {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ── map screen (п.13–14) ───────────────────────────── */
+#map-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: rgba(8, 7, 6, 0.88);
+  backdrop-filter: blur(3px);
+}
+
+#map-screen[hidden] {
+  display: none;
+}
+
+#map-screen .map-title {
+  font-size: 15px;
+  letter-spacing: 0.42em;
+  color: #e8e0c8;
+}
+
+#map-screen canvas {
+  border: 1px solid rgba(216, 210, 192, 0.28);
+  background: #17140f;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.6);
+}
+
+#map-screen .map-hint {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: rgba(216, 210, 192, 0.5);
+}
+
+/* ── fullscreen fade (п.3 — резкие переходы редко) ──── */
+#fade {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+}
